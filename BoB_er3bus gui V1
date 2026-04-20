@@ -1,0 +1,158 @@
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+
+gui.ResetOnSpawn = false
+
+-- MAIN
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 320, 0, 400)
+main.Position = UDim2.new(0.5, -160, 0.5, -200)
+main.BackgroundColor3 = Color3.fromRGB(100, 100, 80)
+main.Active = true
+main.Draggable = true
+
+-- TOP BAR
+local top = Instance.new("Frame", main)
+top.Size = UDim2.new(1, 0, 0, 40)
+top.BackgroundColor3 = Color3.fromRGB(80, 80, 60)
+
+local title = Instance.new("TextLabel", top)
+title.Size = UDim2.new(1, -40, 1, 0)
+title.Text = "BoB_er3bus Gui | V1"
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+title.TextScaled = true
+
+local close = Instance.new("TextButton", top)
+close.Size = UDim2.new(0, 40, 1, 0)
+close.Position = UDim2.new(1, -40, 0, 0)
+close.Text = "X"
+close.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+close.TextColor3 = Color3.new(1,1,1)
+
+close.MouseButton1Click:Connect(function()
+	gui:Destroy()
+end)
+
+-- SCROLL
+local scroll = Instance.new("ScrollingFrame", main)
+scroll.Position = UDim2.new(0, 0, 0, 40)
+scroll.Size = UDim2.new(1, 0, 1, -40)
+scroll.CanvasSize = UDim2.new(0, 0, 0, 800)
+scroll.ScrollBarThickness = 8
+scroll.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+
+local grid = Instance.new("UIGridLayout", scroll)
+grid.CellSize = UDim2.new(0, 90, 0, 70)
+grid.CellPadding = UDim2.new(0, 10, 0, 10)
+
+-- FUNCIÓN BASE
+local function createButton(text, callback)
+	local btn = Instance.new("TextButton")
+	btn.Text = text
+	btn.BackgroundColor3 = Color3.fromRGB(0,0,0)
+	btn.TextColor3 = Color3.new(1,1,1)
+	btn.TextScaled = true
+	btn.Parent = scroll
+
+	btn.MouseButton1Click:Connect(callback)
+end
+
+-- ========================
+-- BOTONES CON SCRIPTS PROPIOS
+-- ========================
+
+createButton("Infinity Yield", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Infinity-Yield-94242"))()
+end)
+
+createButton("Nameless Admin", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Nameless-admin-REWORKED-43502"))()
+end)
+
+createButton("Touch Fling", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Touch-fling-script-22447"))()
+end)
+
+createButton("LALOL Hub", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-LALOL-Hub-Backdoor-158177"))()
+end)
+
+createButton("Projector.exe", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Projecter-exe-136049"))()
+end)
+
+createButton("Nothing", function()
+print ("Look! It's Nothing")
+end)
+
+createButton("Telekinesis", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Telekinesis-134323"))()
+end)
+
+createButton("TP Tool", function()
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- Crear Tool
+local tool = Instance.new("Tool")
+tool.Name = "TP Tool" -- puedes cambiar el nombre
+tool.RequiresHandle = false
+
+-- Icono (TU ID)
+tool.TextureId = "rbxassetid://97779242453006"
+
+-- Descripción
+tool.ToolTip = "TP Tool By BoB_er3bus"
+
+tool.Parent = player:WaitForChild("Backpack")
+
+local equipped = false
+local clickStartTime = 0
+local startMousePos = Vector2.new(0,0)
+
+local clickThreshold = 0.2
+local moveThreshold = 10
+
+tool.Equipped:Connect(function()
+	equipped = true
+end)
+
+tool.Unequipped:Connect(function()
+	equipped = false
+end)
+
+mouse.Button1Down:Connect(function()
+	if not equipped then return end
+	
+	clickStartTime = tick()
+	startMousePos = Vector2.new(mouse.X, mouse.Y)
+end)
+
+mouse.Button1Up:Connect(function()
+	if not equipped then return end
+	
+	local clickDuration = tick() - clickStartTime
+	local endMousePos = Vector2.new(mouse.X, mouse.Y)
+	local moveDistance = (endMousePos - startMousePos).Magnitude
+	
+	-- Evitar arrastre
+	if clickDuration > clickThreshold or moveDistance > moveThreshold then
+		return
+	end
+
+	local character = player.Character
+	if character and character:FindFirstChild("HumanoidRootPart") then
+		local pos = mouse.Hit.Position
+		character.HumanoidRootPart.CFrame = CFrame.new(pos + Vector3.new(0,3,0))
+	end
+end)
+end)
+
+createButton("Ring Parts", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Super-ring-parts-v5-no-key-49990"))()
+end)
+
+createButton("Zero Gravity", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Zero-Gravity-28484"))()
+end)
